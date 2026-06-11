@@ -26,16 +26,16 @@ public class checkMail implements Model {
         try{
             
             MyDAO dao=new MyDAO();
-            JSONObject obj=new JSONObject();
-            //obj.put("college","Integral University");
-            //obj.put("stream","Engineering");
-            JSONArray list=new JSONArray();
-            list.add("CSE");
-            list.add("EE");
-            list.add("EC");
-            list.add("ME");
-            obj.put("branches",list);
-            String s=obj.toJSONString();
+//            JSONObject obj=new JSONObject();
+//            //obj.put("college","Integral University");
+//            //obj.put("stream","Engineering");
+//            JSONArray list=new JSONArray();
+//            list.add("CSE");
+//            list.add("EE");
+//            list.add("EC");
+//            list.add("ME");
+//            obj.put("branches",list);
+//            String s=obj.toJSONString();
             
             String email=req.getParameter("email");
             String driver="com.mysql.cj.jdbc.Driver";
@@ -49,9 +49,9 @@ public class checkMail implements Model {
             ResultSet rs=dao.toFetch(ps);
             
             if(!rs.next()){
-                res.getWriter().println("Email does not exit");
+                res.getWriter().println("Email does not exist");
             }else{
-                res.getWriter().println(s);
+                res.getWriter().println("Email already exist");
             }
             
         }catch(SQLException | ClassNotFoundException ce){

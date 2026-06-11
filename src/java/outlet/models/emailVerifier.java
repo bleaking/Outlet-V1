@@ -27,7 +27,7 @@ public class emailVerifier implements Model {
             MyDAO dao = new MyDAO();
             dao.toConnect(driver);
             
-            String query="UPDATE outlet_login SET status=1 WHERE uid="+uid;
+            String query="UPDATE outlet_login SET status=1 WHERE uid="+uid+";";
             PreparedStatement pstm=dao.con.prepareStatement(query);
             
             dao.toStore(pstm);

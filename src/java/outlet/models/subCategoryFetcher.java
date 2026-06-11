@@ -24,35 +24,41 @@ public class subCategoryFetcher implements Model {
     @Override
     public void businessLogic(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         String category = req.getParameter("category");
+        
+        //res.getWriter().print(category);
         String driver = "com.mysql.cj.jdbc.Driver";
         try {
             //res.getWriter().println(category);
             MyDAO dao = new MyDAO();
             Connection con = dao.toConnect(driver);
             //res.getWriter().println("*");
-            String query = "SELECT product_category_id FROM category_table WHERE product_cat_name='" + category + "';";
+            String query = "SELECT product_category_id FROM category_table WHERE product_cat_name=?;";
 
             PreparedStatement pps = con.prepareStatement(query);
+            pps.setString(1, category);
             //res.getWriter().println("*");
             //res.getWriter().println("***");
             ResultSet rs = dao.toFetch(pps);
             //res.getWriter().println("***");
             rs.next();
-            String catUid = rs.getString("product_category_id");
+            int catUid = rs.getInt("product_category_id");
             //res.getWriter().println(catUid);
 
-            String query1 = "SELECT product_subcategory_name FROM subcategory_table WHERE product_category_id = " + catUid + ";";
+            String query1 = "SELECT product_subcategory_name FROM subcategory_table WHERE product_category_id =?;";
 
             PreparedStatement pps1 = con.prepareStatement(query1);
+            pps1.setInt(1, catUid);
+            
             ResultSet rs1 = dao.toFetch(pps1);
             
             JSONArray jarr = new JSONArray();
             JSONObject j = new JSONObject();
-            res.getWriter().println(rs1.getString("product_subcategory_name"));
+            //res.getWriter().println(rs1.getString("product_subcategory_name"));
             
             //res.getWriter().println("*****");
             
             while (rs1.next()) {
+                //res.getWriter().println(rs1.getString("product_subcategory_name"));
                 jarr.add(rs1.getString("product_subcategory_name"));
             }
 

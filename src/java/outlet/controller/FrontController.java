@@ -4,6 +4,7 @@
  */
 package outlet.controller;
 
+
 import java.util.Properties;
 
 import java.io.IOException;

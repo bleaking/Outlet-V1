@@ -57,9 +57,9 @@
                         </div>
                         <div class="modal-body">
                             <form action="register" method="POST" class="row justify-content-center">
-                                <div class="col-md-8 my-2">
+                                <div class="col-md-8 my-2" id="divD">
                                     <!--<label for="email">Email:</label>-->
-                                    <input type="email" class="form-control form-label rounded-0 border-0 border-bottom shadow-none" id="email" onblur="asynData('eid');" placeholder="Email" name="emailup" required/>
+                                    <input type="email" class="form-control form-label rounded-0 border-0 border-bottom shadow-none" id="emailD" onblur="asynData('emailD','divD');" placeholder="Email" name="emailup" required/>
                                 </div>
                                 <div class="col-md-8 my-2">
                                     <!--<label for="password">Password:</label>-->
@@ -85,7 +85,7 @@
                                     </div>
                                 </div>
                                 <div class="row col-md-8 my-4 justify-content-center">
-                                    <input type="submit" value="Sign Up" class="btn btn-primary"/>
+                                    <input type="submit" value="Sign Up" class="btn btn-primary" id="bttn"/>
                                 </div>
                             </form>
                         </div>

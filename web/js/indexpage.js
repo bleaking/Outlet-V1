@@ -3,8 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/javascript.js to edit this template
  */
 
-let asynData = function (id, sid) {
-    alert("phass gaya");
+let asynData = function (id,dd) {
+    //alert("phass gaya");
     /*
      const node=document.getElementById(id);
      const btn=document.createElement("button");
@@ -13,17 +13,36 @@ let asynData = function (id, sid) {
      */
     let fdata = document.getElementById(id).value;
     //alert("*");
-    let sfield = document.getElementById(sid);
+    let did = document.getElementById(dd);
+    let sfield = document.getElementById(id);
+    
+    let sp = document.getElementById("msg_span");
+    if(sp)  sp.remove();
+    sp = document.createElement("span");
+    sp.id="msg_span";
     //alert("**");
     let xhr = new XMLHttpRequest();
+    let bt = document.getElementById("bttn");
     //alert("***");
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4) {
             //alert("****");
             if ((xhr.status >= 200 && xhr.status < 300) || xhr.status === 304) {
-                alert(xhr.responseText);
-                sfield.innerHTML = xhr.responseText;
-                let Jsun = JSON.parse(xhr.responseText);
+                //alert(xhr.responseText);
+                //sfield.innerHTML = xhr.responseText;
+                //let Jsun = JSON.parse(xhr.responseText);
+                let resp = xhr.responseText.trim();
+                console.log(resp==="Email does not exist");
+                if(resp==="Email does not exist"){
+                    bt.disabled = false;
+                    console.log(resp);
+                }else if(resp === "Email already exist"){
+                    bt.disabled = true;
+                    console.log(resp);
+                }
+                sp.textContent=resp;
+                did.appendChild(sp);
+                //sfield.appendChild(sp);
                 //alert(Jsun.branches[2]);
             } else {
                 alert("Request is unsuccessful");
@@ -53,7 +72,7 @@ let fetch = function (sid) {
                     //let a = document.createElement("a");
                     let opt = document.createElement("option");
                     opt.textContent = jsun.categories[i];
-                    opt.value=jsun.categories[i]; 
+                    opt.value = jsun.categories[i];
                     //a.href = "#";
                     node.appendChild(opt);
                     i++;
@@ -71,7 +90,7 @@ let fetchSub = function (sid, cid) {
     let node = document.getElementById(cid);
     let node2 = document.getElementById(sid);
     let category = node.value;
-    node2.innerHTML="";
+    node2.innerHTML = "";
     let xhr = new XMLHttpRequest();
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4) {
@@ -80,19 +99,19 @@ let fetchSub = function (sid, cid) {
 //                console.log(xhr.responseText);
 //              
                 //console.log("*");
-                console.log(xhr.responseText);
+                //console.log(xhr.responseText);
                 let jsun = JSON.parse(xhr.responseText);
                 //console.log(jsun);
                 for (let i = 0; i < jsun.sub.length; i++) {
                     let opt = document.createElement("option");
                     opt.textContent = jsun.sub[i];
-                    opt.value=jsun.sub[i];
+                    opt.value = jsun.sub[i];
                     node2.appendChild(opt);
                 }
             }
         }
     };
-    xhr.open("get", "http://localhost:8080/outlet/controller/SCF?category="+encodeURIComponent(category), true);
+    xhr.open("get", "http://localhost:8080/outlet/controller/SCF?category=" + encodeURIComponent(category), true);
     xhr.send(null);
 
 };

@@ -30,7 +30,7 @@
 
                     <!-- Logo + Title -->
                     <div class="col-md-8 d-flex align-items-center text-light">
-                        <img src="${pageContext.request.contextPath}/images/logo.png"
+                        <img src="${pageContext.request.contextPath}/images/image.png"
                              width="60" height="60"
                              class="me-3 rounded"
                              alt="logo">
@@ -44,15 +44,15 @@
                         </a>
                     </div>
 
-                    <div class="col-md-4 text-end">
+<!--                    <div class="col-md-4 text-end">
                         <button type="button" class="btn btn-light shadow-none btn-ghost" data-bs-toggle="modal" data-bs-target="#demomodal">Profile</button>
-                    </div>
+                    </div>-->
 
                 </div>
             </div>
         </div>
         <!-- start modal-->
-        <div class="modal" id="demomodal" >
+<!--        <div class="modal" id="demomodal" >
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header justify-content-center">
@@ -63,15 +63,15 @@
                     <div class="modal-body">
                         <form action="register" method="POST" class="row justify-content-center">
                             <div class="col-md-8 my-2">
-                                <!--<label for="email">Email:</label>-->
+                                <label for="email">Email:</label>
                                 <input type="text" class="form-control form-label rounded-0 border-0 border-bottom shadow-none" id="f_name" placeholder="Full Name" name="fname" required/>
                             </div>
                             <div class="col-md-8 my-2">
-                                <!--<label for="fname">First Name:</label>-->
+                                <label for="fname">First Name:</label>
                                 <input type="text" class="form-control rounded-0 border-0 border-bottom shadow-none" id="fname" placeholder="First Name" name="fname" required/>
                             </div>
                             <div class="col-md-8 my-2">
-                                <!--<label for="lname">Last Name:</label>-->
+                                <label for="lname">Last Name:</label>
                                 <input type="text" class="form-control form-label rounded-0 border-0 border-bottom shadow-none" id="lname" placeholder="Last Name" name="lname" required/>
                             </div>
                             <div class="col-md-8 my-2 text-secondary">
@@ -92,7 +92,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div>-->
         <!-- end modal-->
         <!-- start modal -->
         <div class="modal" id="uploadmodal" >
